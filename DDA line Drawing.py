@@ -2,7 +2,6 @@
 
 import math
 
-
 def dda_steps(x1, y1, x2, y2):
 	"""Return each DDA step as (k, exact_x, exact_y, pixel_x, pixel_y)."""
 	delta_x = x2 - x1
