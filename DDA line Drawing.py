@@ -44,6 +44,23 @@ def print_table(rows):
 		print(" | ".join(value.rjust(widths[index]) for index, value in enumerate(row)))
 
 
+def calculate_slope(x1, y1, x2, y2):
+	"""Return the line slope m and the calculation text."""
+	delta_x = x2 - x1
+	delta_y = y2 - y1
+
+	if delta_x == 0:
+		return None, f"m = (y2-y1)/(x2-x1) = ({y2:g}-{y1:g})/({x2:g}-{x1:g}) = Undefined (vertical line)"
+
+	m = delta_y / delta_x
+	return m, f"m = (y2-y1)/(x2-x1) = ({y2:g}-{y1:g})/({x2:g}-{x1:g}) = {m:g}"
+
+
+def print_slope(x1, y1, x2, y2):
+	_, calculation = calculate_slope(x1, y1, x2, y2)
+	print(calculation)
+
+
 def show_graph(x1, y1, x2, y2, pixels):
 	try:
 		import tkinter as tk
@@ -121,8 +138,11 @@ def show_graph(x1, y1, x2, y2, pixels):
 	canvas.create_line(start_x, start_y, end_x, end_y, fill="black", width=3)
 
 	canvas.create_text(width / 2, 22, text="DDA Line Drawing", font=("TkDefaultFont", 14, "bold"))
+	m, slope_text = calculate_slope(x1, y1, x2, y2)
+	canvas.create_text(width / 2, 43, text=slope_text, font=("TkDefaultFont", 10), fill="#111827")
 	canvas.create_text(left, height - 18, text=f"Start: ({x1:g}, {y1:g})", anchor="w", fill="#dc2626")
 	canvas.create_text(width - margin, height - 18, text=f"End: ({x2:g}, {y2:g})", anchor="e", fill="#dc2626")
+
 	root.mainloop()
 
 
@@ -136,6 +156,7 @@ def main():
 		print("Please enter valid numbers.")
 		return
 
+	print_slope(x1, y1, x2, y2)
 	rows = dda_steps(x1, y1, x2, y2)
 	print_table(rows)
 	show_graph(x1, y1, x2, y2, [(row[3], row[4]) for row in rows])
