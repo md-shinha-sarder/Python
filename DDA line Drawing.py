@@ -74,7 +74,7 @@ for px, py in pixels:
 xa, ya = point(x1, y1)
 xb, yb = point(x2, y2)
 canvas.create_line(xa, ya, xb, yb, fill="black", width=2)
-canvas.create_oval(xa - 5, ya - 5, xa + 5, ya + 5, fill="red")
-canvas.create_oval(xb - 5, yb - 5, xb + 5, yb + 5, fill="red")
+canvas.create_oval(xa - 5, ya - 5, xa + 5, ya + 5, fill="blue")
+canvas.create_oval(xb - 5, yb - 5, xb + 5, yb + 5, fill="blue")
 
 root.mainloop()
