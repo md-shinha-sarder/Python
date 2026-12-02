@@ -5,6 +5,17 @@ def bresenham(x1, y1, x2, y2):
     if x1 > x2:
         x1, y1, x2, y2 = x2, y2, x1, y1
 
+    if x2 != x1:
+        m = (y2 - y1) / (x2 - x1)
+        c = y1 - m * x1
+        sign = "+" if c >= 0 else "-"
+        print(f"\nm = ({y2} - {y1}) / ({x2} - {x1}) = {m:.2f}")
+        print(f"c = {y1} - ({m:.2f} * {x1}) = {c:.2f}")
+        print(f"Equation: y = {m:.2f}x {sign} {abs(c):.2f}")
+    else:
+        print(f"\nm = ({y2} - {y1}) / ({x2} - {x1}) = Undefined")
+        print(f"Equation: x = {x1}")
+
     dx = x2 - x1
     dy = abs(y2 - y1)
     sy = 1 if y2 >= y1 else -1
