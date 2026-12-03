@@ -16,6 +16,7 @@ def bresenham(x1, y1, x2, y2):
         print(f"\nm = ({y2} - {y1}) / ({x2} - {x1}) = Undefined")
         print(f"Equation: x = {x1}")
 
+    
     dx = x2 - x1
     dy = abs(y2 - y1)
     sy = 1 if y2 >= y1 else -1
