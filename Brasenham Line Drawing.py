@@ -71,6 +71,7 @@ def draw_graph(points):
             cx = left + (gx - min_x) * cell
             cy = top + (max_y - gy) * cell
             color = "#166e65" if (gx, gy) == points[-1] else ("#e67832" if (gx, gy) in points else "white")
+            " if (gx, gy) == points[-1] else ("#e67832" if (gx, gy) in points else "white")
             canvas.create_rectangle(cx, cy, cx + cell, cy + cell, fill=color, outline="#cfd8dc")
 
     for gx in range(min_x, max_x + 1):
